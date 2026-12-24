@@ -1,20 +1,108 @@
 <!doctype html>
 <html lang="zh-CN">
   <head>
-    <meta charset="UTF-8" />
-<!-- This site is hosted on Netlify. Anyone can build and deploy a site
-     like this one for free: https://netlify.new/?utm_campaign=ai-legible&utm_source=comment&utm_medium=referral&utm_id=032dd99d-bee5-4e5b-972a-45bfdcff1564
-     Netlify hosting facts for this site: static/SSR served via Netlify Edge. -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#172b36" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Cpath fill='%23bd4b3c' d='M4 8h40v6H4zm4 12h32v5H8zm4-6h6v30h-6zm18 0h6v30h-6z'/%3E%3C/svg%3E" />
-    <meta name="description" content="暮色中的博丽神社，一座可自由观赏的幻想乡微缩庭院。" />
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#f9efdf">
+    <meta name="description" content="幻想乡的一隅。转动这座微缩的博丽神社，在樱树、鸟居与灯笼之间，看山间的昼夜流转。">
     <title>博丽神社 · 幻想乡的一隅</title>
-    <script type="module" crossorigin src="./assets/three-OBJEQaXR.js"></script>
-    <script type="module" crossorigin src="./assets/main-BHDJnHWD.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/main-B2pDYefJ.css">
+    <link rel="icon" type="image/svg+xml" href="./assets/seal.svg">
+    <link rel="preload" href="./assets/title.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./assets/day.webp" as="image">
+    <link rel="stylesheet" href="./assets/shrine.css">
+    <link rel="modulepreload" href="./assets/three-OBJEQaXR.js">
+    <link rel="modulepreload" href="./assets/scene.js">
+    <link rel="modulepreload" href="./assets/garden.js">
+    <link rel="modulepreload" href="./assets/camera.js">
+    <link rel="modulepreload" href="./assets/orbit.js">
+    <script type="module">
+      import("./assets/viewer.js").catch(() => {
+        document.body.dataset.state = "fallback";
+        document.querySelector("#scene").tabIndex = -1;
+        document.querySelector("#loading").hidden = true;
+        document.querySelector("#fallback").hidden = false;
+      });
+    </script>
   </head>
-  <body>
-    <canvas id="scene" aria-label="博丽神社三维微缩庭院。拖动旋转，滚轮缩放，右键拖动平移；触屏单指旋转，双指缩放和平移。"></canvas>
+  <body data-state="loading">
+    <div id="landscape" aria-hidden="true">
+      <div class="sky day"></div>
+      <div class="sky dusk"></div>
+      <div class="sky night"></div>
+      <div id="orb"></div>
+    </div>
+    <main>
+      <canvas id="scene" tabindex="0" aria-label="博丽神社三维庭院" aria-describedby="guide"></canvas>
+      <div id="petals" aria-hidden="true"></div>
+      <header class="signature">
+        <h1>博丽神社</h1>
+        <div class="inscription"><span>幻想乡的一隅</span><img src="./assets/seal.svg" width="28" height="28" alt=""></div>
+      </header>
+      <div id="loading" role="status"><img src="./assets/seal.svg" width="48" height="48" alt="">正在布置庭院</div>
+      <div id="fallback" role="status" hidden>
+        <span>暂时无法开启三维视图，正在展示静态画面。</span>
+        <a id="retry" href="">重新加载</a>
+      </div>
+      <noscript><p>启用 JavaScript 后即可转动庭院、切换昼夜。</p></noscript>
+
+      <div class="tools" role="group" aria-label="显示选项" hidden>
+        <button id="help" aria-label="操作说明" aria-haspopup="dialog" aria-controls="instructions">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6c-1 .6-1.5 1-1.5 2.2M12 17h.01"/></svg>
+        </button>
+        <button id="hide" aria-label="隐藏界面">
+          <svg viewBox="0 0 24 24"><path d="M1.7 12s3.6-7 10.3-7 10.3 7 10.3 7-3.6 7-10.3 7S1.7 12 1.7 12Z"/><circle cx="12" cy="12" r="3.4"/></svg>
+        </button>
+        <button id="fullscreen" aria-label="进入全屏" hidden>
+          <svg viewBox="0 0 24 24"><path class="enter" d="M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5"/><path class="exit" d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5"/></svg>
+        </button>
+      </div>
+      <div class="dock" hidden>
+        <nav class="time-controls paper" aria-label="场景时段">
+          <button data-mode="auto" aria-label="昼夜流转" aria-pressed="true">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.25"/><path fill="currentColor" stroke="none" d="M12 2.75a9.25 9.25 0 0 1 0 18.5 4.625 4.625 0 0 1 0-9.25 4.625 4.625 0 0 0 0-9.25Z"/><circle cx="12" cy="7.4" r="1.36" fill="currentColor" stroke="none"/><circle cx="12" cy="16.6" r="1.36" class="yin" stroke="none"/></svg>流转
+          </button>
+          <button data-mode="day" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.7"/><path d="M12 1.5V4m0 16v2.5M1.5 12H4m16 0h2.5M4.5 4.5l1.8 1.8m11.4 11.4 1.8 1.8m-15 0 1.8-1.8M17.7 6.3l1.8-1.8"/></svg>白昼
+          </button>
+          <button data-mode="dusk" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M2 16h20M6 20h12M6 16a6 6 0 0 1 12 0M12 3v3M4.4 6.5l1.9 2M19.6 6.5l-1.9 2M1.7 12l1.6.4m17.4 0 1.6-.4"/></svg>黄昏
+          </button>
+          <button data-mode="night" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M20.6 14A8.9 8.9 0 1 1 10 3.4 8.2 8.2 0 0 0 20.6 14ZM17 3v6m-3-3h6"/></svg>夜晚
+          </button>
+        </nav>
+        <div class="views paper" role="group" aria-label="观赏视角">
+          <button id="prev" aria-label="上一视角"><svg viewBox="0 0 24 24"><path d="m14.5 6-6 6 6 6"/></svg></button>
+          <span id="view-name" aria-live="polite">庭院全景</span>
+          <button id="next" aria-label="下一视角"><svg viewBox="0 0 24 24"><path d="m9.5 6 6 6-6 6"/></svg></button>
+          <i></i>
+          <button id="orbit" aria-label="自动环绕" aria-pressed="false">
+            <svg viewBox="0 0 24 24"><path d="M8 16.8C4.4 16 2 14.2 2 12c0-2.9 4.5-5.2 10-5.2S22 9.1 22 12c0 2.5-3.5 4.6-8.1 5.1m2.8-3.1-3.5 3.2 3.5 2.8"/><circle cx="12" cy="11.8" r="1.7"/></svg>
+          </button>
+          <button id="reset" aria-label="视角复位">
+            <svg viewBox="0 0 24 24"><path d="M4 5v5h5M4.4 9A8.1 8.1 0 1 1 4 14.9"/></svg>
+          </button>
+        </div>
+      </div>
+      <p id="guide" hidden>
+        <span class="mouse"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></svg>拖动旋转<i></i>滚轮缩放<i></i>右键平移</span>
+        <span class="touch">单指旋转<i></i>双指缩放与平移</span>
+      </p>
+      <div id="notice" role="status"></div>
+    </main>
+    <dialog id="instructions" aria-labelledby="help-title">
+      <form method="dialog"><button aria-label="关闭说明" autofocus><svg viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></svg></button></form>
+      <h2 id="help-title">游览指南</h2>
+      <dl>
+        <dt>转动庭院</dt><dd>按住左键拖动，或用单指滑动</dd>
+        <dt>远近与平移</dt><dd>滚轮缩放，右键拖动平移<br>触屏上用双指捏合或移动</dd>
+        <dt>切换视角</dt><dd>用左右箭头选择景点，点环绕图标可自动旋转，手动操作即停</dd>
+        <dt>昼夜流转</dt><dd>三分钟一轮，也可停在喜欢的时段</dd>
+        <dt>隐藏界面</dt><dd>轻点画面或按 Esc 即可恢复</dd>
+      </dl>
+      <p>键盘操作</p>
+      <div class="keys"><kbd>R</kbd> 复位 <kbd>H</kbd> 隐藏界面 <kbd>?</kbd> 说明</div>
+      <small>选中庭院后，用方向键旋转，按住 Shift 平移，按 + 或 − 缩放。</small>
+    </dialog>
   </body>
 </html>

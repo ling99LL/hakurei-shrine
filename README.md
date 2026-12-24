@@ -1,47 +1,45 @@
 # 博丽神社 · 幻想乡的一隅
 
-暮色中的博丽神社 —— 一座可自由观赏的幻想乡微缩庭院。
+[99889988.xyz](https://99889988.xyz/) 的 Three.js 微缩庭院展示页。转动庭院，走近鸟居、拜殿和社务所，看灵梦在白昼扫地，或等山间入夜后，去廊下看看小酌的伊吹萃香。
 
-| 白昼 | 夜晚 |
+| 白昼 | 黄昏 | 夜晚 |
+| --- | --- | --- |
+| [![白昼](preview-day.png)](preview-day.png) | [![黄昏](preview-dusk.png)](preview-dusk.png) | [![夜晚](preview-night.png)](preview-night.png) |
+
+[查看手机竖屏预览](preview-mobile.png)
+
+## 游览
+
+- 拖动旋转，滚轮缩放，按住右键拖动平移。手机上单指旋转，双指捏合或平移。
+- 左下角选择流转、白昼、黄昏或夜晚。流转模式下三分钟一轮，切到后台时暂停。
+- 视角栏的左右箭头依次切换庭院全景、鸟居、拜殿、社务所。点击环绕图标可自动旋转，手动操作即停。
+- 用右上角的眼睛按钮隐藏界面，轻点画面或按 Esc 恢复。支持全屏的浏览器会显示全屏按钮。
+- 按 R 复位视角，H 切换界面，? 打开操作说明。聚焦庭院后可用方向键旋转，Shift 加方向键平移，+ 和 − 缩放。
+
+开启系统“减少动态效果”后，默认停在白昼，静止时按需绘制，可手动开启昼夜流转或环绕。WebGL 不可用时自动显示静态庭院。
+
+## 运行与部署
+
+从仓库根目录启动本地静态服务器。
+
+```powershell
+py -m http.server 8642 --bind 127.0.0.1
+```
+
+访问 <http://127.0.0.1:8642/>。仓库入口使用 ES 模块，需通过 HTTP 或 HTTPS 访问。部署只需将 `index.html` 和整个 `assets/` 放在同一级目录，保留子目录结构，无需打包或外部 CDN。
+
+| 文件 | 用途 |
 | --- | --- |
-| ![白昼](preview-day.png) | ![夜晚](preview-night.png) |
+| `index.html`、`assets/shrine.css` | 页面结构、题字、时段背景和响应式布局 |
+| `assets/viewer.js` | 操作栏、快捷键、背景切换和静态预览 |
+| `assets/camera.js`、`assets/orbit.js` | 视角参数、平滑切换和交互控制 |
+| `assets/scene.js` | 灯光、时间、渲染和 WebGL 恢复 |
+| `assets/garden.js` | 从原有脚本提取的庭院建模、植被和角色逻辑 |
+| `assets/three-OBJEQaXR.js` | 原有 Three.js 运行库 |
+| `assets/reimu/`、`assets/suika/` | 原有角色图集，夜间图集延后加载 |
 
-基于 **Three.js** 构建的三维静态网页：无需任何构建步骤，打开即用。庭院为体素风格的神社建筑群，包含鸟居、樱花树、回廊与围栏；红白魔法使「灵梦」会不时分神扫地，伊吹萃香则在一旁小酌。支持：
+## 素材与署名
 
-- 🖱️ **自由视角**：拖动旋转、滚轮缩放、右键拖动平移
-- 🌙 **昼夜切换**：白昼 / 夜晚 / 昼夜流转三种模式
-- 📱 **触屏适配**：单指旋转，双指缩放和平移
+[山景生成说明与字体来源](ARTWORK.md) · [原始在线版本](https://hakurei-shrine.netlify.app/)
 
-## 本地运行
-
-页面使用 ES 模块，请通过任意静态 HTTP 服务器访问（不要直接双击 index.html）：
-
-```bash
-cd site
-py -m http.server 8642
-# 或
-python3 -m http.server 8642
-```
-
-然后访问 <http://127.0.0.1:8642/>。
-
-## 目录结构
-
-```
-site/
-├── index.html                          入口页面
-└── assets/
-    ├── three-OBJEQaXR.js               Three.js 运行库
-    ├── main-BHDJnHWD.js                场景主逻辑
-    ├── main-B2pDYefJ.css               样式
-    ├── reimu/reimu-sweeping-atlas.png  灵梦扫地动画精灵图
-    └── suika/suika-drinking-v2-atlas.png 萃香饮酒动画精灵图
-```
-
-## 相关链接
-
-- 原始在线版本：<https://hakurei-shrine.netlify.app/>
-
----
-
-*东方 Project 及其角色版权归上海爱丽丝幻乐团所有，本项目为同人性质的展示页面。*
+东方 Project 及其角色版权归上海爱丽丝幻乐团所有，本项目为同人性质的展示页面。
