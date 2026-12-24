@@ -6,13 +6,13 @@
 | --- | --- | --- |
 | [![白昼](preview-day.png)](preview-day.png) | [![黄昏](preview-dusk.png)](preview-dusk.png) | [![夜晚](preview-night.png)](preview-night.png) |
 
-[查看手机竖屏预览](preview-mobile.png)
+[查看庭院近景](preview-details.webp) · [查看手机竖屏预览](preview-mobile.png)
 
 ## 游览
 
 - 拖动旋转，滚轮缩放，按住右键拖动平移。手机上单指旋转，双指捏合或平移。
 - 左下角选择流转、白昼、黄昏或夜晚。流转模式下三分钟一轮，切到后台时暂停。
-- 视角栏的左右箭头依次切换庭院全景、鸟居、拜殿、社务所。点击环绕图标可自动旋转，手动操作即停。
+- 视角栏的左右箭头依次切换庭院全景、鸟居、拜殿、手水舍、樱树、社务所。点击环绕图标可自动旋转，手动操作即停。
 - 用右上角的眼睛按钮隐藏界面，轻点画面或按 Esc 恢复。支持全屏的浏览器会显示全屏按钮。
 - 按 R 复位视角，H 切换界面，? 打开操作说明。聚焦庭院后可用方向键旋转，Shift 加方向键平移，+ 和 − 缩放。
 
@@ -34,7 +34,11 @@ py -m http.server 8642 --bind 127.0.0.1
 | `assets/viewer.js` | 操作栏、快捷键、背景切换和静态预览 |
 | `assets/camera.js`、`assets/orbit.js` | 视角参数、平滑切换和交互控制 |
 | `assets/scene.js` | 灯光、时间、渲染和 WebGL 恢复 |
-| `assets/garden.js` | 从原有脚本提取的庭院建模、植被和角色逻辑 |
+| `assets/garden.js` | 组装庭院，控制灯笼、落花和原有角色 |
+| `assets/architecture.js` | 瓦面、屋脊、檐下木构、门廊和鸟居 |
+| `assets/trees.js` | 樱树、松树和枫树的枝干、树冠和风摆 |
+| `assets/landscape.js`、`assets/surfaces.js` | 苔地、花丛、石砌底座和木石纹理 |
+| `assets/batch.js` | 合并相容的几何体，保留独立运动的分组 |
 | `assets/three-OBJEQaXR.js` | 原有 Three.js 运行库 |
 | `assets/reimu/`、`assets/suika/` | 原有角色图集，夜间图集延后加载 |
 

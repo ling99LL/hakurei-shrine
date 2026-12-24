@@ -1,6 +1,6 @@
 # 山景素材
 
-三幅山景由内置 imagegen 生成。以白昼画面为参考分别生成黄昏和夜晚画面，转换为 WebP 后放在 `assets/` 下。日月由网页单独绘制。三维庭院与原有角色图集沿用仓库资源。
+三幅山景由内置 imagegen 生成。以白昼画面为参考分别生成黄昏和夜晚画面，转换为 WebP 后放在 `assets/` 下。日月由网页单独绘制。
 
 ## 白昼 · [day.webp](assets/day.webp)
 
@@ -16,5 +16,6 @@ Use case: lighting-weather. Make an exact nighttime companion to this same paint
 
 ## 其他素材
 
+- 三维庭院沿用原有布局与角色图集。树木、花草、瓦顶、木构和石砌底座由场景代码建模，枝叶、木纹和石纹贴图在浏览器中生成。
 - [静态预览](assets/postcard.webp) 来自本页实际渲染的透明庭院画面，仅在三维视图不可用时加载。
 - 标题使用 [Ma Shan Zheng](https://github.com/google/fonts/tree/main/ofl/mashanzheng) 的四字子集，见 [OFL 1.1](assets/OFL.txt)。印章、日月和操作图标由 SVG 或 CSS 绘制。

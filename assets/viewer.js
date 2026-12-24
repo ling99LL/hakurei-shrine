@@ -4,7 +4,7 @@ const canvas = $("#scene");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const instructions = $("#instructions");
 const fullscreen = $("#fullscreen");
-const views = ["庭院全景", "鸟居", "拜殿", "社务所"];
+const views = ["庭院全景", "鸟居", "拜殿", "手水舍", "樱树", "社务所"];
 const modeButtons = document.querySelectorAll("[data-mode]");
 const night = $(".night"), dusk = $(".dusk"), orb = $("#orb");
 let viewer, noticeTimer, activeMode, activeView, activeOrbit, lastLevel;
